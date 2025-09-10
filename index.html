@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Captain Chotu Bby Birthday Surprise 💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fceabb, #f8b500);
+  position: relative;
+  color: #333;
+}
+
+.wish-box {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 35px 40px;
+  border-radius: 25px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  text-align: center;
+  max-width: 600px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.5s ease;
+}
+
+button {
+  margin-top: 20px;
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.image-screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  background: rgba(0,0,0,0.6);
+  z-index: 5;
+  color: white;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.image-screen img {
+  max-width: 80%;
+  border-radius: 20px;
+  margin-top: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.countdown {
+  display: none;
+  font-size: 3rem;
+  font-weight: bold;
+  color: #ff4b2b;
+}
+
+.moment {
+  margin: 12px 0;
+  font-size: 1.2rem;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeSlideIn 0.8s forwards;
+}
+
+@keyframes fadeSlideIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.final-love {
+  margin-top: 25px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #ff416c;
+  text-shadow: 0 0 12px rgba(255,65,108,0.8), 0 0 20px rgba(255,75,43,0.8);
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  50% { transform: scale(0.9); }
+  75% { transform: scale(1.1); }
+}
+
+.heart, .confetti {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+.heart {
+  font-size: 1.5rem;
+  animation: float 3s linear forwards;
+}
+.confetti {
+  width: 8px;
+  height: 8px;
+  background: yellow;
+  border-radius: 50%;
+  animation: confettiFall 3s ease forwards;
+}
+@keyframes float {
+  0%{ transform: translateY(0) rotate(0deg); opacity:1;}
+  100%{ transform: translateY(-600px) rotate(360deg); opacity:0; }
+}
+@keyframes confettiFall {
+  0%{transform: translateY(0);}
+  100%{transform: translateY(600px); opacity:0;}
+}
+
+.notification {
+  position: fixed;
+  right: 20px;
+  top: 20px;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: white;
+  padding: 18px 24px;
+  border-radius: 18px;
+  font-size: 1.15rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  opacity: 0;
+  transform: translateX(120px);
+  transition: all 0.5s ease;
+  z-index: 10;
+}
+.notification.show { opacity: 1; transform: translateX(0); }
+
+.typing { 
+  border-right: 2px solid #ff4b2b; 
+  white-space: nowrap; 
+  overflow: hidden; 
+  display:inline-block; 
+}
+</style>
+</head>
+<body>
+
+<div class="wish-box" id="wishBox">
+  <h2 id="mainTitle">🎉 Happy Birthday Captain Chotu Bby 💙 🎉</h2>
+  <p>Catch the button to start your surprise 😏💙</p>
+  <button id="surpriseBtn">Catch Me! 🏃‍♂️💨</button>
+</div>
+
+<div class="image-screen" id="imageScreen">
+  <div>I Love U 💙</div>
+  <img src="https://images.unsplash.com/photo-1755720352192-49a9fed9cedd?q=80&w=764&auto=format&fit=crop" alt="Our Hands">
+</div>
+
+<div class="countdown" id="countdown"></div>
+
+<script>
+const btn = document.getElementById("surpriseBtn");
+const box = document.getElementById("wishBox");
+const imgScreen = document.getElementById("imageScreen");
+const countdownEl = document.getElementById("countdown");
+
+const moments = [
+  "Aapka smile dekh ke din bright ho jaata hai 😍",
+  "Aapki baatein sun ke dil khush ho jaata hai 💙",
+  "Aap jitne smart aur talented ho, utna hi amazing ho 😎",
+  "Aapke saath time spent karna hamesha special lagta hai 🥰",
+  "Aapki hasi sun ke sab tension door ho jaata hai 😄",
+  "Aapke honesty aur kindness ko main hamesha admire karti hoon 💖",
+  "Aapki strength aur support mere liye priceless hai 💪",
+  "Aap jitne cool ho, utne hi caring bhi ho 😏",
+  "Aapke jokes aur sense of humor hamesha entertaining hai 😂",
+  "Aap mere favorite ho, forever aur always 💙",
+  "Aapki vibes se pura mood lift ho jaata hai ✨"
+];
+
+const sideNotifications = [
+  "Tu Pagal wagal hai kya 😏",
+  "Chapper prea ga chapeer 😂",
+  "U r impossible 😎",
+  "I love u 💙",
+  "🎂 Birthday special surprise loading...",
+  "💝 You mean the world to me!",
+  "🌟 Today is all about celebrating YOU!",
+  "🎉 Hope your day is as amazing as you are!",
+  "💙 Never forget how special you are to me!"
+];
+
+let gameActive = true;
+let dodgeInterval = setInterval(() => {
+  if(gameActive){
+    btn.style.transform = `translate(${Math.random()*200-100}px, ${Math.random()*150-75}px)`;
+  }
+}, 500);
+
+setTimeout(() => {
+  gameActive = false;
+  clearInterval(dodgeInterval);
+  btn.style.transform = "translate(0,0)";
+  btn.innerText = "Now Open Surprise 💌";
+}, 8000);
+
+function showNotification(text){
+  const notif = document.createElement('div');
+  notif.className = 'notification';
+  notif.innerText = text;
+  document.body.appendChild(notif);
+  setTimeout(()=> notif.classList.add("show"),50);
+  setTimeout(()=> { notif.classList.remove("show"); setTimeout(()=> notif.remove(),500)},4000);
+}
+
+function typeText(element,text,delay=50,callback){
+  let i=0;
+  function typing(){ 
+    if(i<text.length){ 
+      element.innerHTML+=text.charAt(i); 
+      i++; 
+      setTimeout(typing,delay);
+    } else if(callback){ 
+      callback(); 
+    }
+  }
+  typing();
+}
+
+btn.addEventListener("click",()=>{
+  btn.style.display="none";
+  box.style.display="none";
+  imgScreen.style.display="flex";
+
+  setTimeout(()=>{
+    imgScreen.style.display="none";
+    countdownEl.style.display="block";
+    let count=5;
+    countdownEl.innerText = count;
+    let cInt=setInterval(()=>{
+      count--;
+      if(count>0){ countdownEl.innerText=count; }
+      else {
+        clearInterval(cInt);
+        countdownEl.style.display="none";
+        box.style.display="block";
+        box.innerHTML=`<h2 id="mainTitle"></h2>`;
+        const title = document.getElementById("mainTitle");
+        typeText(title,"🎉 Happy Birthday Captain Chotu Bby 💙 🎉",50,()=>{
+
+          let idx=0;
+          function showNextMoment(){
+            if(idx<moments.length){
+              const m=document.createElement('div');
+              m.className="moment typing";
+              box.appendChild(m);
+              typeText(m,moments[idx],40,()=>{
+                setTimeout(showNextMoment,1200);
+              });
+              idx++;
+            } else {
+              setTimeout(()=>{
+                const final=document.createElement('div');
+                final.className="final-love typing";
+                box.appendChild(final);
+                typeText(final,"💙 I Love U 💙",100);
+              },1500);
+            }
+          }
+          showNextMoment();
+        });
+
+        let notifIndex=0;
+        setInterval(()=>{
+          showNotification(sideNotifications[notifIndex % sideNotifications.length]);
+          notifIndex++;
+        },4000);
+
+        setInterval(()=>createHeart(),1200);
+        setInterval(()=>createConfetti(),2000);
+      }
+    },1000);
+  },2000);
+});
+
+function createHeart(){
+  const heart=document.createElement('div');
+  heart.className='heart';
+  heart.style.left=Math.random()*window.innerWidth+'px';
+  heart.style.fontSize=(Math.random()*20+16)+'px';
+  heart.innerText='💖';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),3000);
+}
+
+function createConfetti(){
+  for(let i=0;i<20;i++){
+    const conf=document.createElement('div');
+    conf.className='confetti';
+    conf.style.left=Math.random()*window.innerWidth+'px';
+    conf.style.background=`hsl(${Math.random()*360},70%,60%)`;
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),3000);
+  }
+}
+</script>
+</body>
+</html>

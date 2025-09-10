@@ -97,7 +97,7 @@ btn.addEventListener("click",()=>{
         box.style.display="block";
         box.innerHTML=`<h2 id="mainTitle"></h2>`;
         const title = document.getElementById("mainTitle");
-        typeText(title,"🎉 Happy Birthday Captain Chotu Bby 💙 🎉",50,()=>{
+        typeText(title,"🎉 Happy Birthday Captain Or My Chotu Bby 💙 🎉",50,()=>{
 
           let idx=0;
           function showNextMoment(){

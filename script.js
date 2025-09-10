@@ -1,3 +1,8 @@
+const btn = document.getElementById("surpriseBtn");
+const box = document.getElementById("wishBox");
+const imgScreen = document.getElementById("imageScreen");
+const countdownEl = document.getElementById("countdown");
+
 const moments = [
   "Aapka smile dekh ke din bright ho jaata hai 😍",
   "Aapki baatein sun ke dil khush ho jaata hai 💙",
@@ -13,56 +18,42 @@ const moments = [
 ];
 
 const sideNotifications = [
-  "🎂 Birthday special surprise loading...",
-  "💝 You mean the world to me!",
-  "🌟 Today is all about celebrating YOU!",
   "Tu Pagal wagal hai kya 😏",
   "Chapper prea ga chapeer 😂",
   "U r impossible 😎",
-  "🎉 Hope your day is as amazing as you are!",
-  "💙 Never forget how special you are to me!",
   "I love u 💙",
-  
+  "🎂 Birthday special surprise loading...",
+  "💝 You mean the world to me!",
+  "🌟 Today is all about celebrating YOU!",
+  "🎉 Hope your day is as amazing as you are!",
+  "💙 Never forget how special you are to me!"
 ];
 
-const btn = document.getElementById("surpriseBtn");
-const box = document.getElementById("wishBox");
 let gameActive = true;
 
-// Dodge button for 10 sec
+// ✅ Button Dodging Game
 let dodgeInterval = setInterval(() => {
-  if(gameActive){
-    btn.style.transform = `translate(${Math.random()*200-100}px, ${Math.random()*150-75}px)`;
+  if (gameActive) {
+    let maxX = box.offsetWidth - btn.offsetWidth - 20;
+    let maxY = box.offsetHeight - btn.offsetHeight - 20;
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    btn.style.position = "absolute";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
   }
-}, 500);
+}, 700);
 
 setTimeout(() => {
   gameActive = false;
   clearInterval(dodgeInterval);
-  btn.style.transform = "translate(0,0)";
-  btn.innerText = "Now Open Your Surprise 💌";
-}, 10000);
-
-function createEmoji(type){
-  const emoji = document.createElement('div');
-  emoji.className = type;
-  emoji.style.left = Math.random()*window.innerWidth + 'px';
-  emoji.style.top = Math.random()*window.innerHeight + 'px';
-  emoji.innerText = type=="heart"?"💖":"🎈";
-  document.body.appendChild(emoji);
-  setTimeout(()=> emoji.remove(), 5000);
-}
-
-function createConfetti(){
-  for(let i=0;i<50;i++){
-    const conf = document.createElement('div');
-    conf.className = 'confetti';
-    conf.style.left = Math.random()*window.innerWidth + 'px';
-    conf.style.background = `hsl(${Math.random()*360}, 70%, 60%)`;
-    document.body.appendChild(conf);
-    setTimeout(()=> conf.remove(),5000);
-  }
-}
+  btn.style.position = "relative";
+  btn.style.left = "0";
+  btn.style.top = "0";
+  btn.innerText = "Now Open Surprise 💌";
+}, 6000);
 
 function showNotification(text){
   const notif = document.createElement('div');
@@ -73,40 +64,67 @@ function showNotification(text){
   setTimeout(()=> { notif.classList.remove("show"); setTimeout(()=> notif.remove(),500)},4000);
 }
 
-function typeText(element,text,delay=50){
+function typeText(element,text,delay=50,callback){
   let i=0;
-  function typing(){ if(i<text.length){ element.innerHTML+=text.charAt(i); i++; setTimeout(typing,delay);} }
+  function typing(){ 
+    if(i<text.length){ 
+      element.innerHTML+=text.charAt(i); 
+      i++; 
+      setTimeout(typing,delay);
+    } else if(callback){ 
+      callback(); 
+    }
+  }
   typing();
 }
 
-// First "I love u 💙" notification, then open box
 btn.addEventListener("click",()=>{
   btn.style.display="none";
-  showNotification("I love u 💙");
+  box.style.display="none";
+  imgScreen.style.display="flex";
 
   setTimeout(()=>{
-    box.innerHTML=`<h2 id="mainTitle"></h2><p></p>`;
-    const title = document.getElementById("mainTitle");
-    typeText(title,"🎉 Happy Birthday Captain Chotu Bby 💙 🎉",50);
+    imgScreen.style.display="none";
+    countdownEl.style.display="block";
+    let count=5;
+    countdownEl.innerText = count;
+    let cInt=setInterval(()=>{
+      count--;
+      if(count>0){ countdownEl.innerText=count; }
+      else {
+        clearInterval(cInt);
+        countdownEl.style.display="none";
+        box.style.display="block";
+        box.innerHTML=`<h2 id="mainTitle"></h2>`;
+        const title = document.getElementById("mainTitle");
+        typeText(title,"🎉 Happy Birthday Captain Chotu Bby 💙 🎉",50,()=>{
 
-    // Balloons + hearts + confetti
-    for(let i=0;i<30;i++){ setTimeout(()=> createEmoji("balloon"), i*150); }
-    for(let i=0;i<20;i++){ setTimeout(()=> createEmoji("heart"), i*200); }
-    setTimeout(()=> createConfetti(), 500);
+          let idx=0;
+          function showNextMoment(){
+            if(idx<moments.length){
+              const m=document.createElement('div');
+              m.className="moment typing";
+              box.appendChild(m);
+              typeText(m,moments[idx],40,()=>setTimeout(showNextMoment,1000));
+              idx++;
+            } else {
+              setTimeout(()=>{
+                const final=document.createElement('div');
+                final.className="final-love typing";
+                box.appendChild(final);
+                typeText(final,"💙 I Love U 💙",100);
+              },1200);
+            }
+          }
+          showNextMoment();
+        });
 
-    let idx=0;
-    function showNextMoment(){
-      if(idx<moments.length){
-        const m = document.createElement('div');
-        m.className="moment typing";
-        box.appendChild(m);
-        typeText(m,moments[idx],40);
-        idx++;
-        setTimeout(showNextMoment,1500);
-      } else {
-        sideNotifications.forEach((msg,i)=> setTimeout(()=> showNotification(msg), i*3000));
+        let notifIndex=0;
+        setInterval(()=>{
+          showNotification(sideNotifications[notifIndex % sideNotifications.length]);
+          notifIndex++;
+        },4000);
       }
-    }
-    showNextMoment();
-  },1500);
+    },1000);
+  },2000);
 });

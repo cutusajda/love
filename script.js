@@ -22,7 +22,6 @@ const sideNotifications = [
   "Chapper prea ga chapeer 😂",
   "U r impossible 😎",
   "I love u 💙",
-  "🎂 Birthday special surprise loading...",
   "💝 You mean the world to me!",
   "🌟 Today is all about celebrating YOU!",
   "🎉 Hope your day is as amazing as you are!",
